@@ -53,11 +53,11 @@ return new class extends Migration
                 'idx_sl_date'            => ['ledger_date'],
             ],
             'attendances' => [
-                'idx_att_emp_date'       => ['employee_code(30)', 'date_only_record'],
+                'idx_att_emp_date'       => ['employee_code', 'date_only_record'],
                 'idx_att_date'           => ['date_only_record'],
             ],
             'employees' => [
-                'idx_emp_code'           => ['employee_code(30)'],
+                'idx_emp_code'           => ['employee_code'],
                 'idx_emp_status'         => ['status'],
             ],
             'emp_postings' => [

@@ -39,11 +39,11 @@ ALTER TABLE `supplier_ledgers`
   ADD INDEX IF NOT EXISTS `idx_sl_date` (`ledger_date`);
 
 ALTER TABLE `attendances`
-  ADD INDEX IF NOT EXISTS `idx_att_emp_date` (`employee_code`(30), `date_only_record`),
+  ADD INDEX IF NOT EXISTS `idx_att_emp_date` (`employee_code`, `date_only_record`),
   ADD INDEX IF NOT EXISTS `idx_att_date` (`date_only_record`);
 
 ALTER TABLE `employees`
-  ADD INDEX IF NOT EXISTS `idx_emp_code` (`employee_code`(30)),
+  ADD INDEX IF NOT EXISTS `idx_emp_code` (`employee_code`),
   ADD INDEX IF NOT EXISTS `idx_emp_status` (`status`);
 
 ALTER TABLE `emp_postings`
