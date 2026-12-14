@@ -507,7 +507,7 @@ class FinanceTransactionController extends Controller
         //     ->select('finance_transactions.*', 'finance_accounts.account_name as acid_name')
         //     // ->where('finance_transactions.balance_type', 'Cr') // Filter by balance_type 'Cr'
         //     ->when($startDate && $endDate && $startDate !== '0' && $endDate !== '0', function ($query) use ($startDate, $endDate) {
-        //         $query->whereBetween(DB::raw('DATE(voucher_date)'), [$startDate, $endDate]);
+        //         $query->whereBetween('voucher_date', [$startDate, $endDate]);
         //     })
         //     ->where(function ($query) use ($inv, $SVInv) {
         //         $query->where('voucher_no', 'LIKE', '%' . $inv . '%')
@@ -522,7 +522,7 @@ class FinanceTransactionController extends Controller
             ->select('finance_transactions.*', 'finance_accounts.account_name as acid_name')
             //->where('finance_transactions.balance_type', 'Cr') // Filter by balance_type 'Cr'
             ->when($startDate && $endDate && $startDate !== '0' && $endDate !== '0', function ($query) use ($startDate, $endDate) {
-                $query->whereBetween(DB::raw('DATE(voucher_date)'), [$startDate, $endDate]);
+                $query->whereBetween('voucher_date', [$startDate, $endDate]);
             })
             ->where('voucher_no', 'LIKE', '%' . $inv . '%');  // Match only $inv
 
@@ -581,7 +581,7 @@ class FinanceTransactionController extends Controller
             ->select('finance_transactions.*', 'finance_accounts.account_name as acid_name')
             ->where('finance_transactions.balance_type', 'Cr') // Filter by balance_type 'Cr'
             ->when($startDate && $endDate && $startDate !== '0' && $endDate !== '0', function ($query) use ($startDate, $endDate) {
-                $query->whereBetween(DB::raw('DATE(voucher_date)'), [$startDate, $endDate]);
+                $query->whereBetween('voucher_date', [$startDate, $endDate]);
             })
             ->where(function ($query) use ($inv, $SVInv) {
                 $query->where('voucher_no', 'LIKE', '%' . $inv . '%')
@@ -816,7 +816,7 @@ class FinanceTransactionController extends Controller
             ->select('finance_transactions.*', 'finance_accounts.account_name as acid_name')
             ->where('finance_transactions.balance_type', 'Dr') // Filter by balance_type 'Dr'
             ->when($startDate && $endDate && $startDate !== '0' && $endDate !== '0', function ($query) use ($startDate, $endDate) {
-                $query->whereBetween(DB::raw('DATE(voucher_date)'), [$startDate, $endDate]);
+                $query->whereBetween('voucher_date', [$startDate, $endDate]);
             })
             ->where(function ($query) use ($inv, $SVInv) {
                 $query->where('voucher_no', 'LIKE', '%' . $inv . '%')
@@ -1371,7 +1371,7 @@ public function cashclosingStore(Request $request)
     // ajker notun (ekhono close na-howa, status=0) transaction gulo ber kora
     $query = DB::table('finance_transactions')
         ->where('acid', $ac_id)
-        ->whereDate('transaction_date', $closing_date)
+        ->whereBetween('transaction_date', [\Carbon\Carbon::parse($closing_date)->startOfDay(), \Carbon\Carbon::parse($closing_date)->endOfDay()])
         ->where('cash_closing_status', 0); // 0 = pending
 
     if ($todayClosing) {
@@ -1431,7 +1431,7 @@ private function calculateClosingAmount($ac_id, $date, $lastClosing = null)
 {
     $query = DB::table('finance_transactions')
         ->where('acid', $ac_id)
-        ->whereDate('transaction_date', $date);
+        ->whereBetween('transaction_date', [\Carbon\Carbon::parse($date)->startOfDay(), \Carbon\Carbon::parse($date)->endOfDay()]);
 
     if ($lastClosing) {
         $query->where('created_at', '>', $lastClosing->updated_at);
@@ -1505,87 +1505,87 @@ private function getCashSummaryData($ac_id, $reportDate)
     $todaySales = DB::table('finance_transactions')
         ->where('to_acc_name', 'Sales Account')->where('balance_type', 'Dr')->where('type', 'SV')
         ->where('invoice_no', 'like', 'INV%')->where('delivery_challan_no', 'like', 'CHA%')
-        ->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     $todayPurchase = DB::table('finance_transactions')
         ->where('to_acc_name', 'Purchase Account')->where('balance_type', 'Cr')->where('type', 'PV')
-        ->where('invoice_no', 'like', 'PUR%')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('invoice_no', 'like', 'PUR%')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     $salePayment = DB::table('finance_transactions')
         ->where('balance_type', 'Cr')->where('type', 'SV')
         ->where('invoice_no', 'like', 'INV%')->where('delivery_challan_no', 'like', 'CHA%')
-        ->whereNotNull('payment_type')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->whereNotNull('payment_type')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
     $salesDue = $todaySales - $salePayment;
 
     $salePaymentCash = DB::table('finance_transactions')
         ->where('balance_type', 'Cr')->where('type', 'SV')
         ->where('invoice_no', 'like', 'INV%')->where('delivery_challan_no', 'like', 'CHA%')
-        ->where('payment_type', 'Cash in hand')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('payment_type', 'Cash in hand')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     $PurchasePayment = DB::table('finance_transactions')
         ->where('balance_type', 'Cr')->where('type', 'PV')
         ->where('invoice_no', 'like', 'PUR%')->where('voucher_no', 'like', '01PV%')
-        ->whereNotNull('payment_type')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->whereNotNull('payment_type')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
     $purchaseDue = $todayPurchase - $PurchasePayment;
 
     $todaycollection = DB::table('finance_transactions')
         ->whereNotIn('acid', [$mobileAccIds, $bankAccIds])->where('balance_type', 'Cr')
         ->whereNotIn('acid', $incomeAccIds)->where('balance_type', 'Cr')->where('type', 'CR')
         ->where('balance_type', 'Cr')->where('type', 'CR')->where('voucher_no', 'like', '01CR%')
-        ->whereNotNull('payment_type')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->whereNotNull('payment_type')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     $todayPayment = DB::table('finance_transactions')
     ->whereNotIn('acid', [$mobileAccIds, $bankAccIds])->where('balance_type', 'Cr')
         ->whereNotIn('acid', $expenseAccIds)->where('balance_type', 'Cr')->where('type', 'CR')
         ->where('balance_type', 'Cr')->where('type', 'CP')->where('voucher_no', 'like', '01CP%')
-        ->whereNotNull('payment_type')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->whereNotNull('payment_type')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     
     $otherIncome = DB::table('finance_transactions')
         ->whereIn('acid', $incomeAccIds)->where('balance_type', 'Cr')->where('type', 'CR')
         ->where('voucher_no', 'like', '01CR00%')->whereNotNull('payment_type')
-        ->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
    
     $bankwithdrow = DB::table('finance_transactions')
         ->whereIn('acid', [$mobileAccIds, $bankAccIds])->where('balance_type', 'Cr')
         ->where('balance_type', 'Cr')->where('type', 'CR')->where('voucher_no', 'like', '01CR%')
-        ->where('payment_type', 'Cash in hand')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('payment_type', 'Cash in hand')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     $todayPurchasereturn = DB::table('finance_transactions')
         ->where('to_acc_name', 'Purchase Account')->where('balance_type', 'Dr')->where('type', 'PR')
-        ->where('invoice_no', 'like', 'RTP%')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('invoice_no', 'like', 'RTP%')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
-    $receiveFromEmployee = DB::table('employee_ledgers')->whereDate('date', $reportDate)->sum('debit');
+    $receiveFromEmployee = DB::table('employee_ledgers')->whereBetween('date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('debit');
 
     $receiveFrommobilebanking = DB::table('finance_transactions')
     ->where('balance_type', 'Cr')
     ->whereIn('type', ['CR', 'SV'])
     ->where('payment_type', 'Mobile Bank')
-    ->whereDate('transaction_date', $reportDate)
+    ->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])
     ->sum('amount');
 
     $PurchasePaymentcash = DB::table('finance_transactions')
         ->where('balance_type', 'Cr')->where('type', 'PV')->where('invoice_no', 'like', 'PUR00%')
         ->where('voucher_no', 'like', '01PV%')->where('payment_type', 'Cash in hand')
-        ->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     $expenseAccIds = DB::table('finance_accounts')->where('financegroup_id', 2)->pluck('id');
     $otherExpense = DB::table('finance_transactions')
         ->whereIn('acid', $expenseAccIds)->where('balance_type', 'Cr')->where('type', 'CP')
         ->where('voucher_no', 'like', '01CP%')->whereNotNull('payment_type')
-        ->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     $BankDeposit = DB::table('finance_transactions')
         ->whereIn('acid', [$mobileAccIds, $bankAccIds])
         ->where('balance_type', 'Dr')->where('type', 'CP')->where('voucher_no', 'like', '01CP%')
-        ->where('payment_type', 'Cash in hand')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('payment_type', 'Cash in hand')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
     $todaySalesreturn = DB::table('finance_transactions')
         ->where('to_acc_name', 'Sales Account')->where('balance_type', 'Cr')->where('type', 'SR')
-        ->where('invoice_no', 'like', 'RTS%')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('invoice_no', 'like', 'RTS%')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
 
-    $PaymenttoEmployee = DB::table('employee_ledgers')->whereDate('date', $reportDate)->sum('credit');
+    $PaymenttoEmployee = DB::table('employee_ledgers')->whereBetween('date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('credit');
 
 
 
@@ -1593,7 +1593,7 @@ private function getCashSummaryData($ac_id, $reportDate)
         ->where('acid', $ac_id)
         ->where('payment_type', 'Cash in hand')
         ->where('cash_closing_status', 0)
-        ->whereDate('transaction_date', '<', Carbon::now()->toDateString())
+        ->where('transaction_date', '<', \Carbon\Carbon::now()->startOfDay())
         ->selectRaw('
             transaction_date,
             SUM(CASE WHEN balance_type = "Dr" THEN amount ELSE -amount END) as difference_amount,
@@ -1607,24 +1607,24 @@ private function getCashSummaryData($ac_id, $reportDate)
         $mobileReceived = DB::table('finance_transactions')
         ->whereIn('acid', $mobileAccIds)
         ->where('balance_type', 'Dr')->where('type', 'SV')->where('voucher_no', 'like', '01SV%')
-        ->where('payment_type', 'Mobile Bank')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('payment_type', 'Mobile Bank')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
         
         $BankReceived = DB::table('finance_transactions')
         ->whereIn('acid', $bankAccIds)
         ->where('balance_type', 'Dr')->where('type', 'SV')->where('voucher_no', 'like', '01SV%')
-        ->where('payment_type', 'Bank Account')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('payment_type', 'Bank Account')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
         
         
          $mobilePayment = DB::table('finance_transactions')
         ->whereIn('acid', $mobileAccIds)
         ->where('balance_type', 'Cr')->where('type', 'PV')->where('voucher_no', 'like', '01PV%')
-        ->where('payment_type', 'Mobile Bank')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('payment_type', 'Mobile Bank')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
         
         
          $BankPayment = DB::table('finance_transactions')
         ->whereIn('acid', $bankAccIds)
         ->where('balance_type', 'Cr')->where('type', 'PV')->where('voucher_no', 'like', '01PV%')
-        ->where('payment_type', 'Bank Account')->whereDate('transaction_date', $reportDate)->sum('amount');
+        ->where('payment_type', 'Bank Account')->whereBetween('transaction_date', [\Carbon\Carbon::parse($reportDate)->startOfDay(), \Carbon\Carbon::parse($reportDate)->endOfDay()])->sum('amount');
         
         
             $cashintotal = $salePaymentCash + $todaycollection + $otherIncome + $bankwithdrow

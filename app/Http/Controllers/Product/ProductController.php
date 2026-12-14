@@ -80,12 +80,6 @@ public function barcode_pdf($id)
         ->leftJoin('product_colors', 'product_colors.id', '=', 'products.color_id')
         ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.size_id')
         ->leftJoin('product_units', 'product_units.id', '=', 'products.unit_id')
-        ->leftJoin(DB::raw('(SELECT product_id, 
-                                SUM(stock_in_quantity) as total_in, 
-                                SUM(stock_out_quantity) as total_out 
-                             FROM stocks 
-                             GROUP BY product_id) as stock_summary'),
-            'stock_summary.product_id', '=', 'products.id')
         ->select(
             'products.*',
             'suppliers.supplier_name',
@@ -95,8 +89,7 @@ public function barcode_pdf($id)
             'product_brands.brand_name',
             'product_colors.color_name',
             'product_sizes.size_name',
-            'product_units.unit_name',
-            DB::raw('COALESCE(stock_summary.total_in, 0) - COALESCE(stock_summary.total_out, 0) as current_stock')
+            'product_units.unit_name'
         )
         ->when($search, function ($query) use ($search) {
             $query->where(function ($q) use ($search) {
@@ -112,6 +105,19 @@ public function barcode_pdf($id)
         ->orderby('products.id', 'desc')
         ->paginate(20)
         ->withQueryString();
+
+    // Stock balance only for the 20 products on this page (was: SUM over the whole stocks table for every product).
+    $stockTotals = DB::table('stocks')
+        ->whereIn('product_id', $products->pluck('id'))
+        ->selectRaw('product_id, SUM(stock_in_quantity) AS total_in, SUM(stock_out_quantity) AS total_out')
+        ->groupBy('product_id')
+        ->get()
+        ->keyBy('product_id');
+    $products->getCollection()->transform(function ($p) use ($stockTotals) {
+        $t = $stockTotals->get($p->id);
+        $p->current_stock = ($t->total_in ?? 0) - ($t->total_out ?? 0);
+        return $p;
+    });
 
     if ($request->ajax()) {
         return view('pages.product.products._table', compact('products'))->render();

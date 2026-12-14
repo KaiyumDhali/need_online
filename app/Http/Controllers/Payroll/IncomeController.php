@@ -141,8 +141,8 @@ public function incomeExpenseDetailReport(Request $request)
             'fg.group_code'
         )
         ->where('ft.status', 0)
-        ->whereDate('ft.transaction_date', '>=', $fromDate)
-        ->whereDate('ft.transaction_date', '<=', $toDate)
+        ->where('ft.transaction_date', '>=', \Carbon\Carbon::parse($fromDate)->startOfDay())
+        ->where('ft.transaction_date', '<=', \Carbon\Carbon::parse($toDate)->endOfDay())
         ->orderBy('ft.voucher_no')
         ->orderBy('ft.id')
         ->get();
@@ -158,8 +158,8 @@ public function incomeExpenseDetailReport(Request $request)
     $sales = DB::table('stocks')
         ->where('invoice_no', 'like', 'INV%')
         ->where('status', 1)
-        ->whereDate('stock_date', '>=', $fromDate)
-        ->whereDate('stock_date', '<=', $toDate)
+        ->where('stock_date', '>=', \Carbon\Carbon::parse($fromDate)->startOfDay())
+        ->where('stock_date', '<=', \Carbon\Carbon::parse($toDate)->endOfDay())
         ->get();
 
     $totalSales = $sales->sum('stock_out_total_amount');
@@ -169,7 +169,7 @@ public function incomeExpenseDetailReport(Request $request)
         ->select('product_id', 'stock_in_unit_price')
         ->where('invoice_no', 'like', 'PUR%')
         ->where('status', 1)
-        ->whereDate('stock_date', '<=', $toDate)
+        ->where('stock_date', '<=', \Carbon\Carbon::parse($toDate)->endOfDay())
         ->orderByDesc('stock_date')
         ->orderByDesc('id')
         ->get()
@@ -187,8 +187,8 @@ public function incomeExpenseDetailReport(Request $request)
     $totalPurchase = DB::table('stocks')
         ->where('invoice_no', 'like', 'PUR%')
         ->where('status', 1)
-        ->whereDate('stock_date', '>=', $fromDate)
-        ->whereDate('stock_date', '<=', $toDate)
+        ->where('stock_date', '>=', \Carbon\Carbon::parse($fromDate)->startOfDay())
+        ->where('stock_date', '<=', \Carbon\Carbon::parse($toDate)->endOfDay())
         ->sum('stock_in_total_amount');
 
     // Gross Profit = Sales - COGS
@@ -233,8 +233,8 @@ public function incomeExpenseDetailReportPdf(Request $request)
             'fg.group_code'
         )
         ->where('ft.status', 0)
-        ->whereDate('ft.transaction_date', '>=', $fromDate)
-        ->whereDate('ft.transaction_date', '<=', $toDate)
+        ->where('ft.transaction_date', '>=', \Carbon\Carbon::parse($fromDate)->startOfDay())
+        ->where('ft.transaction_date', '<=', \Carbon\Carbon::parse($toDate)->endOfDay())
         ->orderBy('ft.voucher_no')
         ->orderBy('ft.id')
         ->get();
@@ -249,8 +249,8 @@ public function incomeExpenseDetailReportPdf(Request $request)
     $sales = DB::table('stocks')
         ->where('invoice_no', 'like', 'INV%')
         ->where('status', 1)
-        ->whereDate('stock_date', '>=', $fromDate)
-        ->whereDate('stock_date', '<=', $toDate)
+        ->where('stock_date', '>=', \Carbon\Carbon::parse($fromDate)->startOfDay())
+        ->where('stock_date', '<=', \Carbon\Carbon::parse($toDate)->endOfDay())
         ->get();
 
     $totalSales = $sales->sum('stock_out_total_amount');
@@ -259,7 +259,7 @@ public function incomeExpenseDetailReportPdf(Request $request)
         ->select('product_id', 'stock_in_unit_price')
         ->where('invoice_no', 'like', 'PUR%')
         ->where('status', 1)
-        ->whereDate('stock_date', '<=', $toDate)
+        ->where('stock_date', '<=', \Carbon\Carbon::parse($toDate)->endOfDay())
         ->orderByDesc('stock_date')
         ->orderByDesc('id')
         ->get()
@@ -275,8 +275,8 @@ public function incomeExpenseDetailReportPdf(Request $request)
     $totalPurchase = DB::table('stocks')
         ->where('invoice_no', 'like', 'PUR%')
         ->where('status', 1)
-        ->whereDate('stock_date', '>=', $fromDate)
-        ->whereDate('stock_date', '<=', $toDate)
+        ->where('stock_date', '>=', \Carbon\Carbon::parse($fromDate)->startOfDay())
+        ->where('stock_date', '<=', \Carbon\Carbon::parse($toDate)->endOfDay())
         ->sum('stock_in_total_amount');
 
     $grossProfit = $totalSales - $totalCOGS;

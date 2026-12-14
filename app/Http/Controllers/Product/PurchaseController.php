@@ -40,7 +40,7 @@ class PurchaseController extends Controller
     public function index()
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('is_purchaseable', 1)->where('status', 1)->get();
+        $products = collect(); // not used by the page
         $units = ProductUnit::get();
         $suppliers = Supplier::where('status', 1)->get();
         $supplierAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '400010001')->get();
@@ -350,7 +350,7 @@ $totalReceivedQty = $stockQuantity + $freeQuantity;
 
         if ($startDate && $endDate) {
             // Assuming $startDate and $endDate are in the format 'YYYY-MM-DD'
-            $query->whereRaw('DATE(stocks.stock_date) BETWEEN ? AND ?', [$startDate, $endDate]);
+            $query->whereBetween('stocks.stock_date', [\Carbon\Carbon::parse($startDate)->startOfDay(), \Carbon\Carbon::parse($endDate)->endOfDay()]);
         }
 
         if ($pdf == "list") {
@@ -381,7 +381,7 @@ $totalReceivedQty = $stockQuantity + $freeQuantity;
     // purchaseInvoiceReturn
     public function purchaseInvoiceReturn($invoiceNo)
     {
-        $products = Product::where('is_purchaseable', 1)->where('status', 1)->get();
+        $products = collect(); // not used by the page
         $units = ProductUnit::get();
         // $suppliers = Supplier::where('status', 1)->get();
         $supplierAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '400010001')->get();
@@ -565,7 +565,7 @@ $totalReceivedQty = $stockQuantity + $freeQuantity;
 
         if ($startDate && $endDate) {
             // Assuming $startDate and $endDate are in the format 'YYYY-MM-DD'
-            $query->whereRaw('DATE(stocks.stock_date) BETWEEN ? AND ?', [$startDate, $endDate]);
+            $query->whereBetween('stocks.stock_date', [\Carbon\Carbon::parse($startDate)->startOfDay(), \Carbon\Carbon::parse($endDate)->endOfDay()]);
         }
 
         if ($pdf == "list") {
@@ -625,7 +625,7 @@ $totalReceivedQty = $stockQuantity + $freeQuantity;
     public function purchaseInvoiceEdit($invoiceNo)
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('is_purchaseable', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('is_purchaseable', 1)->where('status', 1)->get();
         $units = ProductUnit::get();
         // $suppliers = Supplier::where('status', 1)->get();
         $supplierAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '400010001')->get();
@@ -1005,8 +1005,8 @@ $totalReceivedQty = $stockQuantity + $freeQuantity;
     }
 
     if ($from_date && $to_date) {
-        $query->whereDate('s.stock_date', '>=', $from_date)
-              ->whereDate('s.stock_date', '<=', $to_date);
+        $query->where('s.stock_date', '>=', \Carbon\Carbon::parse($from_date)->startOfDay())
+              ->where('s.stock_date', '<=', \Carbon\Carbon::parse($to_date)->endOfDay());
     }
 
     $purchases = $query->select(
@@ -1076,8 +1076,8 @@ public function purchaseDetailsPdf(Request $request)
         $query->where('p.type_id', $product_type_id);
     }
     if ($from_date && $to_date) {
-        $query->whereDate('s.stock_date', '>=', $from_date)
-              ->whereDate('s.stock_date', '<=', $to_date);
+        $query->where('s.stock_date', '>=', \Carbon\Carbon::parse($from_date)->startOfDay())
+              ->where('s.stock_date', '<=', \Carbon\Carbon::parse($to_date)->endOfDay());
     }
 
     $purchases = $query->select(

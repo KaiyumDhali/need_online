@@ -97,7 +97,7 @@ class ProductServiceController extends Controller
     {
 
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('is_saleable', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('is_saleable', 1)->where('status', 1)->get();
         $toAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '100020002')->get();
         // $toAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', 'like', '10002%')->whereNotIn('account_group_code', ['100020001'])->get();
 
@@ -380,7 +380,7 @@ class ProductServiceController extends Controller
 
     public function productServices()
     {
-        $products = Product::where('is_saleable', 1)->where('is_serviceable', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('is_saleable', 1)->where('is_serviceable', 1)->where('status', 1)->get();
         $customerAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '100020001')->get();
 
         return view('pages.product.product_services.service_list', compact('products', 'customerAccounts'));
@@ -410,7 +410,7 @@ class ProductServiceController extends Controller
 
         if ($startDate && $endDate) {
             // Assuming $startDate and $endDate are in the format 'YYYY-MM-DD'
-            $query->whereRaw('DATE(stocks.stock_date) BETWEEN ? AND ?', [$startDate, $endDate]);
+            $query->whereBetween('stocks.stock_date', [\Carbon\Carbon::parse($startDate)->startOfDay(), \Carbon\Carbon::parse($endDate)->endOfDay()]);
         }
         if ($pdf == "list") {
             $salesInvoices = $query->groupBy('stocks.invoice_no', 'stocks.customer_id', 'fa.account_name')
@@ -439,7 +439,7 @@ class ProductServiceController extends Controller
     public function serviceInvoice($invoiceNo)
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('is_saleable', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('is_saleable', 1)->where('status', 1)->get();
         $units = ProductUnit::get();
         $customerAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '100020001')->get();
         $toAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', 'like', '10002%')->whereNotIn('account_group_code', ['100020001'])->get();

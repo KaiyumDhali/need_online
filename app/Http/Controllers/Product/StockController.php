@@ -140,7 +140,7 @@ class StockController extends Controller
     public function stockReportMaterialWise()
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('status', 1)->get();
+        $products = Product::lite()->where('status', 1)->get();
         $startDate = Carbon::now()->format('d-m-Y');
         $endDate = Carbon::now()->format('d-m-Y');
         return view('pages.product.stock.stock_report_material_wise', compact('products', 'warehouses', 'startDate', 'endDate'));
@@ -170,7 +170,7 @@ class StockController extends Controller
     // public function stockReportFinishGoodWise()
     // {
     //     $warehouses = Warehouse::where('status', 1)->get();
-    //     $products = Product::where('status', 1)->get();
+    //     $products = Product::lite()->where('status', 1)->get();
     //     $startDate = Carbon::now()->format('d-m-Y');
     //     $endDate = Carbon::now()->format('d-m-Y');
     //     return view('pages.product.stock.stock_report_finish_good_wise', compact('warehouses', 'products', 'startDate', 'endDate'));
@@ -200,7 +200,7 @@ class StockController extends Controller
 //      public function stockReportFinishGoodWise()
 // {
 //     $warehouses = Warehouse::where('status', 1)->get();
-//     $products = Product::where('status', 1)->get();
+//     $products = Product::lite()->where('status', 1)->get();
 //     $productTypes = ProductType::where('status', 1)->get();
 //     $startDate = Carbon::now()->format('d-m-Y');
 //     $endDate = Carbon::now()->format('d-m-Y');
@@ -212,7 +212,7 @@ class StockController extends Controller
 public function stockReportFinishGoodWise()
 {
     $warehouses    = Warehouse::where('status', 1)->get();
-    $products      = Product::where('status', 1)->get();
+    $products      = Product::lite()->where('status', 1)->get();
     $productTypes  = ProductType::where('status', 1)->get();
     $categories    = \App\Models\ProductCategory::where('status', 1)->get();
     $subCategories = \App\Models\ProductSubCategory::where('status', 1)->get();
@@ -294,7 +294,7 @@ LEFT JOIN (
     SELECT product_id, warehouse_id,
            ROUND(SUM(stock_in_quantity) - SUM(stock_out_quantity), 2) AS qty
     FROM stocks
-    WHERE DATE(stock_date) < ?
+    WHERE stock_date < ?
     GROUP BY product_id, warehouse_id
 ) pre ON pre.product_id = products.id AND pre.warehouse_id = w.warehouse_id
 
@@ -302,7 +302,7 @@ LEFT JOIN (
     SELECT product_id, warehouse_id,
            ROUND(SUM(stock_in_quantity), 2) AS qty
     FROM stocks
-    WHERE DATE(stock_date) BETWEEN ? AND ?
+    WHERE stock_date BETWEEN ? AND CONCAT(?, ' 23:59:59')
     GROUP BY product_id, warehouse_id
 ) cur_in ON cur_in.product_id = products.id AND cur_in.warehouse_id = w.warehouse_id
 
@@ -310,7 +310,7 @@ LEFT JOIN (
     SELECT product_id, warehouse_id,
            ROUND(SUM(stock_out_quantity), 2) AS qty
     FROM stocks
-    WHERE DATE(stock_date) BETWEEN ? AND ?
+    WHERE stock_date BETWEEN ? AND CONCAT(?, ' 23:59:59')
     GROUP BY product_id, warehouse_id
 ) cur_out ON cur_out.product_id = products.id AND cur_out.warehouse_id = w.warehouse_id
 
@@ -672,7 +672,7 @@ $aligns    = ['C', 'C', 'C', 'C', 'C', 'C', 'L', 'C', 'R', 'R', 'R', 'R', 'R'];
 public function stockReportSimpleView()
 {
     $warehouses    = Warehouse::where('status', 1)->get();
-    $products      = Product::where('status', 1)->get();
+    $products      = Product::lite()->where('status', 1)->get();
     $productTypes  = ProductType::where('status', 1)->get();
     $categories    = \App\Models\ProductCategory::where('status', 1)->get();
     $subCategories = \App\Models\ProductSubCategory::where('status', 1)->get();
@@ -715,7 +715,7 @@ public function stockReportSimpleView()
     public function rawMaterialConsume()
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('type_id', 2)->where('status', 1)->get();
+        $products = Product::lite()->where('type_id', 2)->where('status', 1)->get();
 
         return view('pages.production.raw_material_consume.raw_material_consume', compact('warehouses', 'products'));
     }
@@ -829,7 +829,7 @@ public function stockReportSimpleView()
 
         if ($startDate && $endDate) {
             // Assuming $startDate and $endDate are in the format 'YYYY-MM-DD'
-            $query->whereRaw('DATE(stocks.stock_date) BETWEEN ? AND ?', [$startDate, $endDate]);
+            $query->whereBetween('stocks.stock_date', [\Carbon\Carbon::parse($startDate)->startOfDay(), \Carbon\Carbon::parse($endDate)->endOfDay()]);
         }
 
         if ($pdf == "list") {
@@ -893,7 +893,7 @@ public function stockReportSimpleView()
     public function consumeInvoiceEdit($invoiceNo)
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('is_purchaseable', 1)->where('type_id', 2)->where('status', 1)->get();
+        $products = Product::lite()->where('is_purchaseable', 1)->where('type_id', 2)->where('status', 1)->get();
         $units = ProductUnit::get();
         // $suppliers = Supplier::where('status', 1)->get();
         $supplierAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '400010001')->get();
@@ -1016,7 +1016,7 @@ public function stockReportSimpleView()
 
         // dd($warehouses);
 
-        $products = Product::where('type_id', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('type_id', 1)->where('status', 1)->get();
 
         return view('pages.production.finish_product_receive.finish_product_receive', compact('warehouses', 'products'));
     }
@@ -1137,7 +1137,7 @@ public function stockReportSimpleView()
 
         if ($startDate && $endDate) {
             // Assuming $startDate and $endDate are in the format 'YYYY-MM-DD'
-            $query->whereRaw('DATE(stocks.stock_date) BETWEEN ? AND ?', [$startDate, $endDate]);
+            $query->whereBetween('stocks.stock_date', [\Carbon\Carbon::parse($startDate)->startOfDay(), \Carbon\Carbon::parse($endDate)->endOfDay()]);
         }
 
         if ($pdf == "list") {
@@ -1203,7 +1203,7 @@ public function stockReportSimpleView()
     public function receiveInvoiceEdit($invoiceNo)
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('type_id', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('type_id', 1)->where('status', 1)->get();
         $units = ProductUnit::get();
         // $suppliers = Supplier::where('status', 1)->get();
         $supplierAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '400010001')->get();

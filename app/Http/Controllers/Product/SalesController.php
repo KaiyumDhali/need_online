@@ -277,7 +277,7 @@ public function searchProducts(Request $request)
 
         if ($startDate && $endDate) {
             // Assuming $startDate and $endDate are in the format 'YYYY-MM-DD'
-            $query->whereRaw('DATE(stocks.stock_date) BETWEEN ? AND ?', [$startDate, $endDate]);
+            $query->whereBetween('stocks.stock_date', [\Carbon\Carbon::parse($startDate)->startOfDay(), \Carbon\Carbon::parse($endDate)->endOfDay()]);
         }
 
         if ($pdf == "list") {
@@ -352,9 +352,9 @@ public function searchProducts(Request $request)
         // dd($productDetails_2);
 
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('is_saleable', 1)->where('status', 1)->get();
-        $units = ProductUnit::get();
-        $customers = Customer::where('status', 1)->get();
+        $products = collect(); // not used by the page (product search is ajax)
+        $units = collect();      // not used by the page
+        $customers = collect();  // not used by the page
         $customerAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '100020001')->get();
         $toAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '100020002')->get();
         $customerTypes = CustomerType::where('status', 1)->pluck('type_name', 'id')->all();
@@ -635,7 +635,7 @@ public function searchProducts(Request $request)
                     ->where('fa.account_group_code', '=', '100020001');
             });
         if ($startDate && $endDate) {
-            $query->whereRaw('DATE(stocks.stock_date) BETWEEN ? AND ?', [$startDate, $endDate]);
+            $query->whereBetween('stocks.stock_date', [\Carbon\Carbon::parse($startDate)->startOfDay(), \Carbon\Carbon::parse($endDate)->endOfDay()]);
         }
         $salesInvoices = $query->groupBy('stocks.delivery_challan_no', 'stocks.invoice_no', 'stocks.customer_id', 'fa.account_name', 'fa.account_address', 'fa.account_mobile')
             ->orderBy('stocks.id', 'DESC')
@@ -731,7 +731,7 @@ public function searchProducts(Request $request)
         // }
         if ($startDate && $endDate) {
             // Assuming $startDate and $endDate are in the format 'YYYY-MM-DD'
-            $query->whereRaw('DATE(stocks.stock_date) BETWEEN ? AND ?', [$startDate, $endDate]);
+            $query->whereBetween('stocks.stock_date', [\Carbon\Carbon::parse($startDate)->startOfDay(), \Carbon\Carbon::parse($endDate)->endOfDay()]);
         }
 
         if ($pdf == "list") {
@@ -760,7 +760,7 @@ public function searchProducts(Request $request)
     public function salesInvoiceEdit($invoiceNo)
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('is_saleable', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('is_saleable', 1)->where('status', 1)->get();
         $units = ProductUnit::get();
         $customerAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '100020001')->get();
         $toAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', 'like', '10002%')->whereNotIn('account_group_code', ['100020001'])->get();
@@ -1371,8 +1371,8 @@ try {
 
     // CHANGED: ekhon eta shobsomoy true hobe, karon upore default set kora hoyeche
     if ($from_date && $to_date) {
-        $query->whereDate('s.stock_date', '>=', $from_date)
-              ->whereDate('s.stock_date', '<=', $to_date);
+        $query->where('s.stock_date', '>=', \Carbon\Carbon::parse($from_date)->startOfDay())
+              ->where('s.stock_date', '<=', \Carbon\Carbon::parse($to_date)->endOfDay());
     }
 
     $sales = $query->select(
@@ -1462,8 +1462,8 @@ try {
     }
 
     if ($from_date && $to_date) {
-        $query->whereDate('s.stock_date', '>=', $from_date)
-              ->whereDate('s.stock_date', '<=', $to_date);
+        $query->where('s.stock_date', '>=', \Carbon\Carbon::parse($from_date)->startOfDay())
+              ->where('s.stock_date', '<=', \Carbon\Carbon::parse($to_date)->endOfDay());
     }
 
     $sales = $query->select(
@@ -1541,8 +1541,8 @@ try {
     }
  
     if ($from_date && $to_date) {
-        $query->whereDate('s.stock_date', '>=', $from_date)
-              ->whereDate('s.stock_date', '<=', $to_date);
+        $query->where('s.stock_date', '>=', \Carbon\Carbon::parse($from_date)->startOfDay())
+              ->where('s.stock_date', '<=', \Carbon\Carbon::parse($to_date)->endOfDay());
     }
  
     // NOTE: no paid_amount / profit / invoice_discount here on purpose.
@@ -1620,8 +1620,8 @@ public function salesSummaryReportPdf(Request $request)
     }
  
     if ($from_date && $to_date) {
-        $query->whereDate('s.stock_date', '>=', $from_date)
-              ->whereDate('s.stock_date', '<=', $to_date);
+        $query->where('s.stock_date', '>=', \Carbon\Carbon::parse($from_date)->startOfDay())
+              ->where('s.stock_date', '<=', \Carbon\Carbon::parse($to_date)->endOfDay());
     }
 $sales = $query->select(
     's.stock_date as date',
@@ -1718,8 +1718,8 @@ public function productTypeSummaryReport(Request $request)
     }
  
     if ($from_date && $to_date) {
-        $query->whereDate('s.stock_date', '>=', $from_date)
-              ->whereDate('s.stock_date', '<=', $to_date);
+        $query->where('s.stock_date', '>=', \Carbon\Carbon::parse($from_date)->startOfDay())
+              ->where('s.stock_date', '<=', \Carbon\Carbon::parse($to_date)->endOfDay());
     }
  
     $sales = $query->select(
@@ -1791,8 +1791,8 @@ public function productTypeSummaryReportPdf(Request $request)
     }
  
     if ($from_date && $to_date) {
-        $query->whereDate('s.stock_date', '>=', $from_date)
-              ->whereDate('s.stock_date', '<=', $to_date);
+        $query->where('s.stock_date', '>=', \Carbon\Carbon::parse($from_date)->startOfDay())
+              ->where('s.stock_date', '<=', \Carbon\Carbon::parse($to_date)->endOfDay());
     }
  
     $sales = $query->select(

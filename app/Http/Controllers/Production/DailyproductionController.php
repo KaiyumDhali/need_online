@@ -43,7 +43,7 @@ class DailyProductionController extends Controller
 
     public function dailyProductionView(Request $request)
     {
-        $products = Product::where('status', 1)->where('type_id', 1)->get();
+        $products = Product::lite()->where('status', 1)->where('type_id', 1)->get();
         $startDate = $request->start_date ?? Carbon::now()->format('Y-m-d');
         $endDate = $request->end_date ?? Carbon::now()->format('Y-m-d');
         $today = now()->toDateString();

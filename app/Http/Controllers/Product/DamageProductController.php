@@ -45,7 +45,7 @@ class DamageProductController extends Controller
     {
 
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('status', 1)->get();
+        $products = Product::lite()->where('status', 1)->get();
         $startDate = Carbon::now()->format('d-m-Y');
         $endDate = Carbon::now()->format('d-m-Y');
 
@@ -59,7 +59,7 @@ class DamageProductController extends Controller
     public function create()
     {
         $warehouses = Warehouse::where('status', 1)->get();
-        $products = Product::where('status', 1)->get();
+        $products = Product::lite()->where('status', 1)->get();
         $units = ProductUnit::get();
         $customers = Customer::where('status', 1)->get();
         $supplierAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '400010001')->get();

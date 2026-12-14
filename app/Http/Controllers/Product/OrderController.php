@@ -100,7 +100,7 @@ class OrderController extends Controller
         ON 
             p.unit_id = pu.id
         WHERE 
-            DATE(od.stock_date) BETWEEN '$sdate' AND '$edate'
+            od.stock_date BETWEEN '$sdate' AND CONCAT('$edate', ' 23:59:59')
             AND o.status = 0
         GROUP BY 
             od.product_id, p.product_name, pu.unit_name";
@@ -134,7 +134,7 @@ class OrderController extends Controller
     }
     public function create()
     {
-        $products = Product::where('is_saleable', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('is_saleable', 1)->where('status', 1)->get();
         $units = ProductUnit::get();
         $customerAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', '100020001')->get();
         $toAccounts = FinanceAccount::where('account_status', 1)->where('account_group_code', 'like', '10002%')->whereNotIn('account_group_code', ['100020001'])->get();
@@ -312,9 +312,9 @@ class OrderController extends Controller
     }
     public function orderEdit($id)
     {
-        // $products = Product::where('status', 1)->get();
+        // $products = Product::lite()->where('status', 1)->get();
         // $units = ProductUnit::get();
-        $products = Product::where('is_saleable', 1)->where('status', 1)->get();
+        $products = Product::lite()->where('is_saleable', 1)->where('status', 1)->get();
         $orders = Order::select('orders.*')
             ->with(['orderdetail:*'])
             ->with(['customer:id,account_name,account_address,account_mobile'])
@@ -326,7 +326,7 @@ class OrderController extends Controller
     {
         //        $orders = Order::find($id);
         //        $orders = OrderDetail::find($id);
-        $products = Product::where('status', 1)->get();
+        $products = Product::lite()->where('status', 1)->get();
         $orders = Order::select('orders.*')
             ->with(['orderdetail:*'])
             ->with(['customer:id,customer_name,customer_address,customer_mobile'])

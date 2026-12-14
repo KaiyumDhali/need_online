@@ -136,7 +136,7 @@ class RequisitionController extends Controller
         // Fetch the authenticated user's approved_index
         $approvedIndex = auth()->user()->approved_index;
         $inv = 'REQ';
-        $requisitionNotifications = Requisition::where('invoice_no', 'LIKE', '%' . $inv . '%')
+        $requisitionNotifications = Requisition::where('invoice_no', 'LIKE', $inv . '%') // prefix match can use the index
             ->where('status', '=', $approvedIndex-1)
             ->orderBy('id', 'DESC')
             ->get()
@@ -169,7 +169,7 @@ class RequisitionController extends Controller
         $inv = 'REQ';
         $invoices = Requisition::where(function ($query) use ($startDate, $endDate) {
                 if ($startDate && $endDate && $startDate !== '0' && $endDate !== '0') {
-                    $query->whereRaw("DATE(stock_date) BETWEEN '$startDate' AND '$endDate'");
+                    $query->whereRaw("stock_date BETWEEN '$startDate' AND CONCAT('$endDate', ' 23:59:59')");
                 }
             })
             ->where('invoice_no', 'LIKE', '%' . $inv . '%')
@@ -208,7 +208,7 @@ class RequisitionController extends Controller
         $inv = 'REQ';
         $invoices = Requisition::where(function ($query) use ($startDate, $endDate) {
                 if ($startDate && $endDate && $startDate !== '0' && $endDate !== '0') {
-                    $query->whereRaw("DATE(stock_date) BETWEEN '$startDate' AND '$endDate'");
+                    $query->whereRaw("stock_date BETWEEN '$startDate' AND CONCAT('$endDate', ' 23:59:59')");
                 }
             })
             ->where('invoice_no', 'LIKE', '%' . $inv . '%')
