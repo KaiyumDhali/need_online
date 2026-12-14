@@ -1,0 +1,298 @@
+[22-Sep-2024 10:41:41 UTC] PHP Warning:  symlink(): File exists in /home/atmshopbd/public_html/sonali/public/symlink.php on line 12
+[22-Sep-2024 10:42:14 UTC] PHP Warning:  symlink(): File exists in /home/atmshopbd/public_html/sonali/public/symlink.php on line 12
+[03-Nov-2025 05:52:18 UTC] PHP Warning:  symlink(): No such file or directory in /home/nrbsoftware/public_html/demo/pos/public/symlink.php on line 12
+[03-Nov-2025 05:55:46 UTC] PHP Warning:  symlink(): No such file or directory in /home/nrbsoftware/public_html/demo/pos/public/symlink.php on line 6
+[03-Nov-2025 05:56:56 UTC] PHP Warning:  symlink(): No such file or directory in /home/nrbsoftware/public_html/demo/pos/public/symlink.php on line 12
+[27-Jul-2026 17:03:47 Asia/Dhaka] PHP Fatal error:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 20480 bytes) in /home/nrbsoftware/public_html/needs/vendor/dompdf/dompdf/src/Css/Style.php on line 1116
+[27-Jul-2026 17:04:26 Asia/Dhaka] PHP Fatal error:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 20480 bytes) in /home/nrbsoftware/public_html/needs/vendor/dompdf/dompdf/src/Css/Style.php on line 1116
+[27-Jul-2026 17:04:46 Asia/Dhaka] PHP Fatal error:  Allowed memory size of 536870912 bytes exhausted (tried to allocate 20480 bytes) in /home/nrbsoftware/public_html/needs/vendor/dompdf/dompdf/src/Css/Style.php on line 1116
+[28-Jul-2026 06:49:39 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:39 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:40 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:40 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:45 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:45 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:48 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:48 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:50 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:50 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:52 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:52 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:55 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:56 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:56 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:57 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:57 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:57 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:57 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:59 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:59 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:59 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:49:59 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:01 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:01 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:03 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:03 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:05 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:05 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:06 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:06 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:06 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:06 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:07 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:07 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:17 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:17 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:20 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:20 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:21 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:31 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:31 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:33 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:33 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:36 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:36 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:38 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:38 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:41 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:41 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:44 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:44 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:52 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:52 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:56 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:56 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:58 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:50:58 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:03 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:03 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:05 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:05 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:06 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:06 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:06 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:06 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:07 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:07 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:08 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:08 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:09 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:09 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:09 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:09 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:10 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:10 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:11 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:11 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:12 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:12 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:12 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:12 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:13 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:13 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:19 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:19 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:42 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:51:42 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:52:38 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:52:38 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:52:40 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:52:40 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:54:45 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:54:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:10 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:10 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:13 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:13 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:14 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:14 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:15 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:15 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:16 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:16 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:50 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:55:50 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:56:20 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:56:20 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:56:38 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:56:38 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:58:34 UTC] PHP Warning:  require(/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php): Failed to open stream: No such file or directory in /home/nrbsoftware/public_html/needs/public/index.php on line 34
+[28-Jul-2026 06:58:34 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/nrbsoftware/public_html/needs/public/../vendor/autoload.php' (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/nrbsoftware/public_html/needs/public/index.php:34
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/needs/public/index.php on line 34

@@ -1,0 +1,12 @@
+[24-Dec-2025 08:18:25 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nrbsoftware/public_html/demo/pos/routes/api.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/demo/pos/routes/api.php on line 17
+[24-Dec-2025 08:18:28 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/nrbsoftware/public_html/demo/pos/routes/auth.php:13
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/demo/pos/routes/auth.php on line 13
+[24-Dec-2025 08:18:34 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/nrbsoftware/public_html/demo/pos/routes/console.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/nrbsoftware/public_html/demo/pos/routes/console.php on line 17
