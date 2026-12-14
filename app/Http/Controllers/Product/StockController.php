@@ -1346,6 +1346,42 @@ public function stockReportSimpleView()
 
 
 
+
+    /**
+     * One grouped query for the whole product list (replaces 7 queries per product).
+     * Returns [product_id => object] with prev_in, prev_out, purchase, sale, sale_return, pur_return, range_in, range_out.
+     */
+    private function stockMovementSummary($productIds, $fromDate, $toDate)
+    {
+        $from = Carbon::parse($fromDate)->startOfDay()->toDateTimeString();
+        $to   = Carbon::parse($toDate)->endOfDay()->toDateTimeString();
+        $ids  = collect($productIds)->values()->all();
+        if (empty($ids)) {
+            return collect();
+        }
+
+        $inRange = 'stock_date BETWEEN ? AND ?';
+        $rows = DB::table('stocks')
+            ->whereIn('product_id', $ids)
+            ->where('stock_date', '<=', $to)
+            ->selectRaw("
+                product_id,
+                SUM(CASE WHEN stock_date < ? THEN stock_in_quantity ELSE 0 END)  AS prev_in,
+                SUM(CASE WHEN stock_date < ? THEN stock_out_quantity ELSE 0 END) AS prev_out,
+                SUM(CASE WHEN $inRange AND stock_type = 'In' AND invoice_type IS NULL AND invoice_no LIKE 'PUR%' AND status = 1 THEN stock_in_quantity ELSE 0 END) AS purchase,
+                SUM(CASE WHEN $inRange AND invoice_no LIKE 'INV%' THEN stock_out_quantity ELSE 0 END) AS sale,
+                SUM(CASE WHEN $inRange AND invoice_no LIKE 'RTS%' THEN stock_in_quantity ELSE 0 END)  AS sale_return,
+                SUM(CASE WHEN $inRange AND invoice_no LIKE 'RTP%' THEN stock_out_quantity ELSE 0 END) AS pur_return,
+                SUM(CASE WHEN $inRange AND stock_type = 'In'  THEN stock_in_quantity ELSE 0 END)  AS range_in,
+                SUM(CASE WHEN $inRange AND stock_type = 'Out' THEN stock_out_quantity ELSE 0 END) AS range_out
+            ", [$from, $from, $from, $to, $from, $to, $from, $to, $from, $to, $from, $to, $from, $to])
+            ->groupBy('product_id')
+            ->get()
+            ->keyBy('product_id');
+
+        return $rows;
+    }
+
 public function stockReport(Request $request)
 {
     $fromDate = $request->from_date ?? now()->toDateString();
@@ -1377,57 +1413,17 @@ public function stockReport(Request $request)
 
     $report = collect();
 
+    $movement = $this->stockMovementSummary($products->pluck('id'), $fromDate, $toDate);
+
     foreach ($products as $product) {
-
-        // Opening Stock (from_date এর আগের দিন পর্যন্ত)
-        $previousIn = Stock::where('product_id', $product->id)
-            ->whereDate('stock_date', '<', $fromDate)
-            ->sum('stock_in_quantity');
-
-        $previousOut = Stock::where('product_id', $product->id)
-            ->whereDate('stock_date', '<', $fromDate)
-            ->sum('stock_out_quantity');
-
-        $previousStock = $previousIn - $previousOut;
-
-        // Date Range Purchase
-        $currentPurchase = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [$fromDate, $toDate])
-            ->where('stock_type', 'In')
-            ->whereNull('invoice_type')
-            ->where('invoice_no', 'like', 'PUR%')
-            ->where('status', 1)
-            ->sum('stock_in_quantity');
-
-        // Date Range Sales
-        $totalSale = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [$fromDate, $toDate])
-            ->where('invoice_no', 'like', 'INV%')
-            ->sum('stock_out_quantity');
-
-        // Sales Return
-        $totalReturn = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [$fromDate, $toDate])
-            ->where('invoice_no', 'like', 'RTS%')
-            ->sum('stock_in_quantity');
-
-        // Purchase Return
-        $purReturn = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [$fromDate, $toDate])
-            ->where('invoice_no', 'like', 'RTP%')
-            ->sum('stock_out_quantity');
-
-        // Total In within range
-        $rangeIn = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [$fromDate, $toDate])
-            ->where('stock_type', 'In')
-            ->sum('stock_in_quantity');
-
-        // Total Out within range
-        $rangeOut = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [$fromDate, $toDate])
-            ->where('stock_type', 'Out')
-            ->sum('stock_out_quantity');
+        $m = $movement->get($product->id);
+        $previousStock   = ($m->prev_in ?? 0) - ($m->prev_out ?? 0);
+        $currentPurchase = $m->purchase ?? 0;
+        $totalSale       = $m->sale ?? 0;
+        $totalReturn     = $m->sale_return ?? 0;
+        $purReturn       = $m->pur_return ?? 0;
+        $rangeIn         = $m->range_in ?? 0;
+        $rangeOut        = $m->range_out ?? 0;
 
         $currentStock = $previousStock + $rangeIn - $rangeOut;
 
@@ -1490,75 +1486,17 @@ public function stockReportPdf(Request $request)
 
     $report = collect();
 
+    $movement = $this->stockMovementSummary($products->pluck('id'), $fromDate, $toDate);
+
     foreach ($products as $product) {
-
-        // Opening Stock
-        $previousIn = Stock::where('product_id', $product->id)
-            ->whereDate('stock_date', '<', $fromDate)
-            ->sum('stock_in_quantity');
-
-        $previousOut = Stock::where('product_id', $product->id)
-            ->whereDate('stock_date', '<', $fromDate)
-            ->sum('stock_out_quantity');
-
-        $previousStock = $previousIn - $previousOut;
-
-        // Purchase
-        $currentPurchase = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [
-                Carbon::parse($fromDate)->startOfDay(),
-                Carbon::parse($toDate)->endOfDay()
-            ])
-            ->where('stock_type', 'In')
-            ->whereNull('invoice_type')
-            ->where('invoice_no', 'like', 'PUR%')
-            ->where('status', 1)
-            ->sum('stock_in_quantity');
-
-        // Purchase Return
-        $purchaseReturn = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [
-                Carbon::parse($fromDate)->startOfDay(),
-                Carbon::parse($toDate)->endOfDay()
-            ])
-            ->where('invoice_no', 'like', 'RTP%')
-            ->sum('stock_out_quantity');
-
-        // Sales
-        $totalSale = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [
-                Carbon::parse($fromDate)->startOfDay(),
-                Carbon::parse($toDate)->endOfDay()
-            ])
-            ->where('invoice_no', 'like', 'INV%')
-            ->sum('stock_out_quantity');
-
-        // Sales Return
-        $totalReturn = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [
-                Carbon::parse($fromDate)->startOfDay(),
-                Carbon::parse($toDate)->endOfDay()
-            ])
-            ->where('invoice_no', 'like', 'RTS%')
-            ->sum('stock_in_quantity');
-
-        // Total In
-        $rangeIn = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [
-                Carbon::parse($fromDate)->startOfDay(),
-                Carbon::parse($toDate)->endOfDay()
-            ])
-            ->where('stock_type', 'In')
-            ->sum('stock_in_quantity');
-
-        // Total Out
-        $rangeOut = Stock::where('product_id', $product->id)
-            ->whereBetween('stock_date', [
-                Carbon::parse($fromDate)->startOfDay(),
-                Carbon::parse($toDate)->endOfDay()
-            ])
-            ->where('stock_type', 'Out')
-            ->sum('stock_out_quantity');
+        $m = $movement->get($product->id);
+        $previousStock   = ($m->prev_in ?? 0) - ($m->prev_out ?? 0);
+        $currentPurchase = $m->purchase ?? 0;
+        $purchaseReturn  = $m->pur_return ?? 0;
+        $totalSale       = $m->sale ?? 0;
+        $totalReturn     = $m->sale_return ?? 0;
+        $rangeIn         = $m->range_in ?? 0;
+        $rangeOut        = $m->range_out ?? 0;
 
         $currentStock = $previousStock + $rangeIn - $rangeOut;
 

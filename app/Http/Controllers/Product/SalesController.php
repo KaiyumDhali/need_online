@@ -365,27 +365,28 @@ public function searchProducts(Request $request)
     // customerDetails ----------------------------------------------
     public function customerDetails($id)
     {
-        $summary = DB::table('finance_accounts AS fa')
-            ->join(DB::raw('(
-                SELECT
-                    sl.to_acc_name,
-                    SUM(CASE WHEN sl.balance_type = "Dr" THEN sl.amount ELSE 0 END) AS total_debits,
-                    SUM(CASE WHEN sl.balance_type = "Cr" THEN sl.amount ELSE 0 END) AS total_credits,
-                    SUM(CASE WHEN sl.balance_type = "Cr" THEN sl.amount ELSE 0 END) -
-                    SUM(CASE WHEN sl.balance_type = "Dr" THEN sl.amount ELSE 0 END) AS net_balance
-                FROM
-                    finance_transactions AS sl
-                GROUP BY
-                    sl.to_acc_name
-                ) AS balances'), 'fa.account_name', '=', 'balances.to_acc_name')
-            ->where('fa.id', $id)
-            ->select('fa.*', 'balances.total_debits', 'balances.total_credits', 'balances.net_balance')
-            ->first();
-        if ($summary) {
-            return response()->json($summary);
-        } else {
+        // Aggregate only this account's rows (was: GROUP BY over the whole finance_transactions table).
+        $account = DB::table('finance_accounts')->where('id', $id)->first();
+        if (!$account) {
             return response()->json(['error' => 'Not Found'], 404);
         }
+
+        $totals = DB::table('finance_transactions')
+            ->where('to_acc_name', $account->account_name)
+            ->selectRaw('SUM(CASE WHEN balance_type = "Dr" THEN amount ELSE 0 END) AS total_debits,
+                         SUM(CASE WHEN balance_type = "Cr" THEN amount ELSE 0 END) AS total_credits')
+            ->first();
+
+        // Same behaviour as before: the old INNER JOIN returned 404 when the account had no transactions.
+        if (!$totals || ($totals->total_debits === null && $totals->total_credits === null)) {
+            return response()->json(['error' => 'Not Found'], 404);
+        }
+
+        $account->total_debits  = $totals->total_debits;
+        $account->total_credits = $totals->total_credits;
+        $account->net_balance   = $totals->total_credits - $totals->total_debits;
+
+        return response()->json($account);
     }
 
     // Sales Store ----------------------------------------------
