@@ -79,6 +79,9 @@ class OrderController extends Controller
     }
     public function orderSummaryReport($sdate, $edate, $pdf)
     {
+        // never let anything but date characters reach the raw SQL below
+        $sdate = preg_replace('/[^0-9\-\/: ]/', '', $sdate);
+        $edate = preg_replace('/[^0-9\-\/: ]/', '', $edate);
         $query = "SELECT 
             od.product_id, 
             p.product_name, 

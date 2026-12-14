@@ -151,10 +151,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 // for cache clear with button
-    Route::middleware(['auth'])->get('/admin/clear-cache', function () {
-        Artisan::call('optimize:clear');
-        return back()->with('status', '✅ All caches cleared!');
-    })->name('admin.clear-cache');
+    Route::middleware(['auth'])->get('/admin/clear-cache', [DashboardController::class, 'clearCache'])->name('admin.clear-cache');
     
     
     Route::get('sales/search-products', [SalesController::class, 'searchProducts'])->name('sales.searchProducts');

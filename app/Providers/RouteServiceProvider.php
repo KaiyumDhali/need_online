@@ -28,6 +28,23 @@ class RouteServiceProvider extends ServiceProvider
     {
         $this->configureRateLimiting();
 
+        // Security: many controllers put route parameters straight into raw SQL.
+        // Restrict what these parameters may contain so quotes/parentheses/spaces
+        // (needed for SQL injection) can never reach the controllers.
+        foreach (['startDate', 'endDate', 'sdate', 'edate', 'month', 'year'] as $name) {
+            Route::pattern($name, '[A-Za-z0-9\-\/:]+');
+        }
+        foreach (['employeeID', 'employeeId', 'branchID', 'supplierID', 'customerID'] as $name) {
+            Route::pattern($name, '[0-9]+');
+        }
+        foreach ([
+            'warehouseId', 'productId', 'productID', 'typeId', 'categoryId', 'subCategoryId',
+            'sectionId', 'sectionID', 'lineId', 'designationId', 'departmentId', 'statusId',
+            'employeeCode', 'pdf', 'invoiceNo', 'voucherNo', 'voucherType',
+        ] as $name) {
+            Route::pattern($name, '[A-Za-z0-9_\-\.]+');
+        }
+
         $this->routes(function () {
             Route::middleware('api')
                 ->prefix('api')

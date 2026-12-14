@@ -45,8 +45,8 @@ class DashboardStats
             SUM(CASE WHEN invoice_no LIKE 'INV%' THEN stock_out_total_amount ELSE 0 END) AS total_out,
             SUM(CASE WHEN invoice_no LIKE 'INV%' AND stock_date >= ? AND stock_date < ? THEN stock_out_total_amount ELSE 0 END) AS today_out,
             SUM(CASE WHEN invoice_no LIKE 'PUR%' THEN stock_in_total_amount ELSE 0 END) AS total_in,
-            SUM(CASE WHEN invoice_no LIKE 'PUR%' AND stock_date = ? THEN stock_in_total_amount ELSE 0 END) AS today_in
-        ", [$dayStart, $dayEnd, $today])->first();
+            SUM(CASE WHEN invoice_no LIKE 'PUR%' AND stock_date >= ? AND stock_date < ? THEN stock_in_total_amount ELSE 0 END) AS today_in
+        ", [$dayStart, $dayEnd, $dayStart, $dayEnd])->first();
 
         // invoice-level discount counted once per invoice (first row of the invoice)
         $todayInvoiceDiscount = (float) DB::table('stocks')
@@ -61,12 +61,12 @@ class DashboardStats
                 COALESCE(SUM(vat_amount), 0) AS total_vat,
                 COALESCE(SUM(CASE WHEN has_today = 1 THEN vat_amount ELSE 0 END), 0) AS today_vat
             FROM (
-                SELECT invoice_no, vat_amount, MAX(stock_date = ?) AS has_today
+                SELECT invoice_no, vat_amount, MAX(stock_date >= ? AND stock_date < ?) AS has_today
                 FROM stocks
                 WHERE invoice_no LIKE 'PUR%'
                 GROUP BY invoice_no, vat_amount
             ) v
-        ", [$today]);
+        ", [$dayStart, $dayEnd]);
 
         // sales per month (this year)
         $salesData = DB::table('stocks')

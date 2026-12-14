@@ -169,7 +169,7 @@ class RequisitionController extends Controller
         $inv = 'REQ';
         $invoices = Requisition::where(function ($query) use ($startDate, $endDate) {
                 if ($startDate && $endDate && $startDate !== '0' && $endDate !== '0') {
-                    $query->whereRaw("stock_date BETWEEN '$startDate' AND CONCAT('$endDate', ' 23:59:59')");
+                    $query->whereBetween('stock_date', [$startDate, $endDate . ' 23:59:59']);
                 }
             })
             ->where('invoice_no', 'LIKE', '%' . $inv . '%')
@@ -208,7 +208,7 @@ class RequisitionController extends Controller
         $inv = 'REQ';
         $invoices = Requisition::where(function ($query) use ($startDate, $endDate) {
                 if ($startDate && $endDate && $startDate !== '0' && $endDate !== '0') {
-                    $query->whereRaw("stock_date BETWEEN '$startDate' AND CONCAT('$endDate', ' 23:59:59')");
+                    $query->whereBetween('stock_date', [$startDate, $endDate . ' 23:59:59']);
                 }
             })
             ->where('invoice_no', 'LIKE', '%' . $inv . '%')
